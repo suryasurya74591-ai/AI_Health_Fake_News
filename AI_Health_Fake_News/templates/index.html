@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Health Guard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f9ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0077b6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0077b6;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #023e8a;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 20px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 Smart Health Guard</h1>
+    <p>AI Based Health Fake News & Emergency Support</p>
+</header>
+
+<div class="container">
+
+    <h2>📰 Fake News Detection</h2>
+
+    <form method="POST" action="/analyze">
+        <textarea name="news" placeholder="Paste health news here..."></textarea>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if news_result %}
+        <div class="result {{ news_class }}">
+            {{ news_result }}
+        </div>
+    {% endif %}
+
+    <hr>
+
+    <h2>🚨 Emergency Guidance</h2>
+
+    <form method="POST" action="/emergency">
+        <input type="text" name="symptom" placeholder="Enter symptom (e.g., chest pain)">
+        <button type="submit">Get Guidance</button>
+    </form>
+
+    {% if emergency_result %}
+        <div class="result {{ emergency_class }}">
+            {{ emergency_result }}
+        </div>
+    {% endif %}
+    <hr>
+
+    <h2>👨‍⚕️ Doctor Consultation</h2>
+
+<form method="POST" action="/consult">
+   <input type="text" name="name" placeholder="Enter your name" required>
+   <input type="text" name="phone" placeholder="Enter your phone number" required>
+   <textarea name="problem" placeholder="Describe your problem" required></textarea>
+   <button type="submit">Request Consultation</button>
+</form>
+
+{% if consult_result %}
+    <div class="result success">
+        {{ consult_result }}
+    </div>
+{% endif %}
+
+{% if consult_result %}
+    <div class="result success">
+        {{ consult_result }}
+    </div>
+{% endif %}
+
+</div>
+
+<footer>
+    ⚠️ Disclaimer: This app provides guidance only and does not replace professional medical advice.
+</footer>
+
+</body>
+</html>
+<form method="POST" action="/consult">
+    <input type="text" name="name" placeholder="Enter your name" required>
+    <textarea name="problem" placeholder="Describe your problem" required></textarea>
+    <button type="submit">Request Consultation</button>
+</form>
+
+{% if consult_result %}
+    <div class="result success">
+        {{ consult_result }}
+    </div>
+{% endif %}
